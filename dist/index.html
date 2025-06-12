@@ -57,104 +57,82 @@
     </form>
 
     <script>
-      // Great practice of using both magic numbers and global variables
-      let everyGrowingNumber = 0;
+      let itemCounter = 0;
 
-      // TODO: where should random eventListners like this be placed?
-      // TODO: alternative to ID selector
-      // pressing Enter in input should trigger form submit
-      const firstInput = document.getElementById('random_item');
-      firstInput.addEventListener("keypress", (event) => {
-        if (event.which === 13) {
-          Randomize();
-          // document.getElementById("submit").click();
+      // Cache frequently used DOM elements
+      const outputElement = document.getElementById("output");
+
+      // Event delegation for the form
+      document.querySelector(".form").addEventListener("click", (event) => {
+        const target = event.target;
+        if (target.matches(".edit-label")) handleEditLabel(target);
+        if (target.matches(".delete-item")) handleDelete(target);
+        if (target.matches(".new-item")) handleAddItem();
+        if (target.matches(".submit")) handleRandomize();
+      });
+
+      // Handle Enter key events using event delegation
+      document.querySelector(".form").addEventListener("keypress", (event) => {
+        if (event.key !== "Enter") return;
+
+        const target = event.target;
+        if (target.matches(".input")) {
+          event.preventDefault();
+          handleRandomize();
+        }
+        if (target.matches(".label-label")) {
+          event.preventDefault();
+          target.parentElement.nextElementSibling.focus();
         }
       });
 
-      function EditLabel() {
-        const label = event.target.previousElementSibling;
+      function handleEditLabel(target) {
+        const label = target.previousElementSibling;
         label.focus();
-
-        label.addEventListener("keypress", (event) => {
-            // prevent empty lines
-            if (event.which === 13) {
-              event.preventDefault();
-              // change focus to next element - the input field
-              // TODO: find more futureproof way to select the input
-              event.target.parentElement.nextElementSibling.focus();
-            }
-          });
-        // Select label text, to avoid mobile issue when tapping label changing focus to input
         window.getSelection().selectAllChildren(label);
       }
 
-      function Randomize() {
+      function handleRandomize() {
         const items = document.querySelectorAll(".fieldset");
-        const output = document.getElementById("output");
-
-        // reset output from the previous wandomization
-        output.innerHTML = null;
-
-        // get wandomized results from all inputs
-        items.forEach((item) => {
-          const input = item.querySelector(".input").value.split(",");
-          const label = item.querySelector(".label-label").textContent;
-          const inputResult = input[Math.floor(Math.random() * input.length)];
-
-          output.innerHTML += `<p>${label}: ${inputResult}</p>`;
-        });
+        outputElement.innerHTML = Array.from(items)
+          .map((item) => {
+            const input = item.querySelector(".input").value;
+            const label = item.querySelector(".label-label").textContent;
+            const options = input.split(",");
+            const result = options[Math.floor(Math.random() * options.length)];
+            return `<p>${label}: ${result}</p>`;
+          })
+          .join("");
       }
 
-      // add new input to wandomize
-      function AddItem() {
-        const firstFieldset = document.querySelector(".fieldset:last-of-type");
-        const clone = firstFieldset.cloneNode(true);
-        clone
+      function handleAddItem() {
+        const template = document.querySelector(".fieldset").cloneNode(true);
+        template
           .querySelector(".label")
-          .setAttribute("for", `random_${everyGrowingNumber}`);
-        clone
+          .setAttribute("for", `random_${itemCounter}`);
+        template
           .querySelector(".input")
-          .setAttribute("id", `random_${everyGrowingNumber}`);
-
-          // TODO: this code is duplicated, find a way to define just once
-          clone.querySelector(".label-label").addEventListener("keypress", (event) => {
-            // prevent empty lines
-            if (event.which === 13) {
-              event.preventDefault();
-              // change focus to next element - the input field
-              clone.querySelector(".input").focus();
-            }
-          });
-
-          // TODO: this code is duplicated, find a way to define just once
-          clone.querySelector(".input").addEventListener("keypress", (event) => {
-            // prevent empty lines
-            if (event.which === 13) {
-              // Submit form
-              Randomize();
-            }
-          });
-
-        firstFieldset.insertAdjacentElement("afterend", clone);
-        everyGrowingNumber++;
+          .setAttribute("id", `random_${itemCounter++}`);
+        document
+          .querySelector(".fieldset:last-of-type")
+          .insertAdjacentElement("afterend", template);
       }
 
-      function DeleteItem() {
-        const itemToDelete = event.target.closest(".fieldset")
-        const allFieldSets = [...document.querySelectorAll('.fieldset')]
+      function handleDelete(target) {
+        const fieldset = target.closest(".fieldset");
+        const index = Array.from(
+          document.querySelectorAll(".fieldset")
+        ).indexOf(fieldset);
+        fieldset.remove();
 
-        const indexOfClicked = allFieldSets.indexOf(itemToDelete)
-
-        event.target.closest(".fieldset").remove();
-
-        // delete generated result for that input, too
-        const output = document.querySelectorAll("#output p")
-
-        if (output.length == allFieldSets.length) {
-          document.querySelectorAll("#output p")[indexOfClicked].remove();
+        const outputs = outputElement.querySelectorAll("p");
+        if (
+          outputs.length ===
+          document.querySelectorAll(".fieldset").length + 1
+        ) {
+          outputs[index].remove();
         }
       }
-
     </script>
   </body>
 </html>
