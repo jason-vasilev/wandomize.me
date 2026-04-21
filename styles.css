@@ -1,0 +1,286 @@
+/*
+ * Wandomize — styles
+ *
+ * Dark palette seeded from rgb(177, 75, 244).
+ * MD3 tokens kept for button/icon-button component theming.
+ * Cards, textarea, and name field are native HTML + hand-written CSS.
+ * No nesting — flat BEM selectors for universal browser compatibility.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --color-primary: rgb(177, 75, 244);
+  --color-on-primary: #ffffff;
+  --color-primary-container: #4b148a;
+  --color-on-primary-container: #eed6ff;
+
+  --color-surface: #141218;
+  --color-surface-low: #1d1b20;
+  --color-surface-high: #2b2930;
+
+  --color-on-surface: #e6e0e9;
+  --color-on-surface-dim: #cac4d0;
+
+  --color-outline: #938f99;
+  --color-outline-subtle: #49454f;
+
+  --color-inverse-surface: #e6e0e9;
+  --color-inverse-on-surface: #141218;
+  --color-inverse-primary: #6a2cb0;
+
+  /* MD3 system tokens consumed by button / icon-button web components */
+  --md-sys-color-primary: var(--color-primary);
+  --md-sys-color-on-primary: var(--color-on-primary);
+  --md-sys-color-primary-container: var(--color-primary-container);
+  --md-sys-color-on-primary-container: var(--color-on-primary-container);
+  --md-sys-color-surface: var(--color-surface);
+  --md-sys-color-on-surface: var(--color-on-surface);
+  --md-sys-color-on-surface-variant: var(--color-on-surface-dim);
+  --md-sys-color-outline: var(--color-outline);
+  --md-sys-color-outline-variant: var(--color-outline-subtle);
+  --md-sys-color-inverse-surface: var(--color-inverse-surface);
+  --md-sys-color-inverse-on-surface: var(--color-inverse-on-surface);
+  --md-sys-color-inverse-primary: var(--color-inverse-primary);
+
+  --md-filled-button-container-color: var(--color-primary);
+  --md-filled-button-label-text-color: var(--color-on-primary);
+
+  --font: "Roboto", system-ui, sans-serif;
+  --md-ref-typeface-brand: var(--font);
+  --md-ref-typeface-plain: var(--font);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+md-icon {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+}
+
+/* ── App shell ─────────────────────────────────────────────────────────────── */
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 7rem;
+}
+
+.app__header {
+  margin-bottom: 2rem;
+}
+
+.app__title {
+  font-size: clamp(1.75rem, 4vw + 1rem, 2.5rem);
+  font-weight: 500;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.app__subtitle {
+  margin: 0;
+  color: var(--color-on-surface-dim);
+  font-size: 0.95rem;
+}
+
+/* ── Lists container ────────────────────────────────────────────────────────── */
+
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lists:empty::after {
+  content: "No lists yet. Add one to get started.";
+  display: block;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-on-surface-dim);
+  border: 1px dotted var(--color-outline);
+  border-radius: 12px;
+}
+
+/* ── List card ──────────────────────────────────────────────────────────────── */
+
+.list-card {
+  background: var(--color-surface-low);
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: 12px;
+  padding: 0.875rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Header row: name + action buttons */
+.list-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  /* Negative margin compensates for icon-button internal padding so the
+     name text aligns with the card edge without extra left offset. */
+  margin: -0.25rem -0.5rem -0.25rem -0.375rem;
+}
+
+/* Inline editable list name */
+.list-card__name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem 0.375rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: default;
+  outline: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.list-card__name.is-editing {
+  background: var(--color-surface-high);
+  border-color: var(--color-primary);
+  cursor: text;
+}
+
+/* Items textarea */
+.list-card__items {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: 8px;
+  padding: 0.625rem 0.75rem;
+  color: var(--color-on-surface);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 5rem;
+  transition: border-color 0.15s;
+}
+
+.list-card__items::placeholder {
+  color: var(--color-on-surface-dim);
+  opacity: 0.7;
+}
+
+.list-card__items:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Result chip */
+.list-card__result {
+  padding: 0.5rem 0.875rem;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+/* ── Action buttons ─────────────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.actions md-outlined-button,
+.actions md-filled-button {
+  width: 100%;
+}
+
+/* ── Results summary ────────────────────────────────────────────────────────── */
+
+.results:empty {
+  display: none;
+}
+
+.results-list {
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface-low);
+}
+
+.results-list__item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+}
+
+.results-list__item + .results-list__item {
+  border-top: 1px solid var(--color-outline-subtle);
+}
+
+.results-list__value {
+  font-weight: 500;
+  color: var(--color-on-surface);
+}
+
+.results-list__label {
+  font-size: 0.8rem;
+  color: var(--color-on-surface-dim);
+  margin-top: 0.125rem;
+}
+
+/* ── Undo banner ────────────────────────────────────────────────────────────── */
+
+.undo-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  max-width: calc(100% - 2rem);
+}
+
+.undo-banner[hidden] {
+  display: none;
+}
+
+.undo-banner__text {
+  font-size: 0.9rem;
+}
+
+.undo-banner md-text-button {
+  --md-text-button-label-text-color: var(--color-inverse-primary);
+}

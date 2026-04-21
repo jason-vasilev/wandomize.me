@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Wandomize — pick a random item from your lists."
+    />
+    <title>Wandomize</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script>
+      // Each @material/web component module bundles its own copy of the
+      // internal `md-focus-ring` custom element. When loaded from a CDN that
+      // re-bundles per URL (e.g. esm.run), each import tries to register
+      // `md-focus-ring` again and throws DOMException, which aborts the
+      // containing <script type="module"> and prevents all subsequent
+      // components from loading. Making `define` idempotent fixes this
+      // regardless of CDN bundling strategy.
+      const __origDefine = customElements.define.bind(customElements);
+      customElements.define = (name, ctor, options) => {
+        if (customElements.get(name)) return;
+        return __origDefine(name, ctor, options);
+      };
+    </script>
+
+    <script type="module">
+      import "https://esm.run/@material/web@1.5.1/button/filled-button.js";
+      import "https://esm.run/@material/web@1.5.1/button/outlined-button.js";
+      import "https://esm.run/@material/web@1.5.1/button/text-button.js";
+      import "https://esm.run/@material/web@1.5.1/iconbutton/icon-button.js";
+      import "https://esm.run/@material/web@1.5.1/icon/icon.js";
+    </script>
+
+    <script type="module" src="./src/app.js"></script>
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Wandomize</h1>
+        <p class="app__subtitle">Pick a random item from each list.</p>
+      </header>
+
+      <section class="lists" id="lists" aria-label="Randomization lists">
+        bababas, sdfsdfm, dfgdfgdfg, sdfsdfsd
+      </section>
+
+      <div class="actions">
+        <md-outlined-button id="add-list">
+          <md-icon slot="icon">add</md-icon>
+          Add list
+        </md-outlined-button>
+        <md-filled-button id="randomize">
+          <md-icon slot="icon">shuffle</md-icon>
+          Randomize
+        </md-filled-button>
+      </div>
+
+      <section
+        class="results"
+        id="results"
+        aria-live="polite"
+        aria-label="Randomization results"
+      ></section>
+    </main>
+
+    <div
+      id="undo-banner"
+      class="undo-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+  </body>
+</html>
