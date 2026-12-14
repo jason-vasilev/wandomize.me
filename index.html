@@ -76,7 +76,7 @@
           "name": "How do I add a list?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1. Press “Add list”. A new empty list appears. 2. Press the pencil button next to the list name, type a name, and press Enter. 3. Type an item in the “Add or paste items” field and press Enter or type a comma. The item becomes a chip. 4. Repeat for each item, then press Randomize. Your lists are saved in your browser, so they are still there on your next visit."
+            "text": "1. Press “Add list”. A new empty list appears, ready for its name. 2. Type a name and press Enter. 3. Type an item in the “Add or paste items” field and press Enter or type a comma. The item becomes a chip. 4. Repeat for each item, then press Randomize. Your lists are saved in your browser, so they are still there on your next visit."
           }
         },
         {
@@ -89,18 +89,34 @@
         },
         {
           "@type": "Question",
-          "name": "How do I edit or remove an item?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "To edit an item, click it, change the text, and press Enter. Press Escape to cancel. To remove an item, press the small × on its chip. To remove the last item, press Backspace in the empty “Add or paste items” field. To delete a whole list, press the bin button next to its name. You can undo this for a few seconds."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How do I pick a random city to visit in Europe?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Make a list of the cities you would be happy to visit, then press Randomize and go with the pick. Here is an example list, “Best cities to visit in Europe”, to start from: Lisbon, Barcelona, Rome, Paris, Amsterdam, Prague, Vienna, Copenhagen, Budapest, Athens, Edinburgh and Seville. It adds three lists: the cities, “When to go” and “How long”. Remove the cities you do not fancy and add your own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I cook for dinner tonight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Make a list of meals you know how to cook, then press Randomize and cook the pick. Here is an example list, “Dinner ideas”, to start from: Spaghetti carbonara, Chicken curry, Tacos, Stir-fry, Risotto, Chilli con carne, Shakshuka, Pad thai, Lasagne, Burritos, Homemade pizza and Fish pie. It adds two lists: the meals and “Side dish”. Swap in the meals your household likes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What film should we watch tonight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When nobody can agree, let Wandomize choose the kind of film, and the snack too. Here is an example list, “Film genre”, to start from: Comedy, Thriller, Sci-fi, Horror, Romance, Animation, Documentary, Action, Drama, Fantasy, Musical and Crime. It adds two lists: the genres and “Snack”. Put the films on your watch list in place of the genres to get a title."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can we do this weekend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Make a list of things you enjoy doing, then press Randomize and plan around the pick. Here is an example list, “Weekend activities”, to start from: Go for a hike, Visit a museum, Have a picnic, Try a new restaurant, Go to the cinema, Play board games, Go bowling, Visit a market, Ride bikes, Go swimming, Bake a cake and See live music. It adds two lists: the activities and “When”. Remove what does not suit the weather and add your own ideas."
           }
         },
         {
@@ -202,6 +218,32 @@
         </p>
       </noscript>
 
+      <!-- Kept at the top of the screen while the lists scroll. -->
+      <div class="actions">
+        <button type="button" class="btn btn--filled" id="randomize">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
+            />
+          </svg>
+          Randomize
+        </button>
+        <button type="button" class="btn btn--outlined" id="add-list">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+          </svg>
+          Add list
+        </button>
+        <button type="button" class="btn btn--text actions__share" id="share">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"
+            />
+          </svg>
+          <span class="btn__label">Copy share link</span>
+        </button>
+      </div>
+
       <section
         class="shared"
         id="shared"
@@ -211,31 +253,6 @@
       ></section>
 
       <section class="lists" id="lists" aria-label="Randomization lists"></section>
-
-      <div class="actions">
-        <button type="button" class="btn btn--outlined" id="add-list">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-          </svg>
-          Add list
-        </button>
-        <button type="button" class="btn btn--filled" id="randomize">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path
-              d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
-            />
-          </svg>
-          Randomize
-        </button>
-        <button type="button" class="btn btn--text" id="share">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path
-              d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"
-            />
-          </svg>
-          Copy share link
-        </button>
-      </div>
 
       <!-- Questions and answers. Written into the page (not built by script)
            so search engines and answer engines can read them. The same text
@@ -289,8 +306,8 @@
               hidden
             >
               <ol>
-                <li>Press “Add list”. A new empty list appears.</li>
-                <li>Press the pencil button next to the list name, type a name, and press Enter.</li>
+                <li>Press “Add list”. A new empty list appears, ready for its name.</li>
+                <li>Type a name and press Enter.</li>
                 <li>Type an item in the “Add or paste items” field and press Enter or type a comma. The item becomes a chip.</li>
                 <li>Repeat for each item, then press Randomize.</li>
               </ol>
@@ -330,7 +347,7 @@
                 aria-expanded="false"
                 aria-controls="faq-a4"
               >
-                <span>How do I edit or remove an item?</span>
+                <span>How do I pick a random city to visit in Europe?</span>
                 <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
               </button>
             </h3>
@@ -339,34 +356,6 @@
               id="faq-a4"
               role="region"
               aria-labelledby="faq-q4"
-              hidden
-            >
-              <ul>
-                <li>To edit an item, click it, change the text, and press Enter. Press Escape to cancel.</li>
-                <li>To remove an item, press the small × on its chip.</li>
-                <li>To remove the last item, press Backspace in the empty “Add or paste items” field.</li>
-                <li>To delete a whole list, press the bin button next to its name. You can undo this for a few seconds.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="faq__item">
-            <h3 class="faq__question">
-              <button
-                type="button"
-                class="faq__trigger"
-                id="faq-q5"
-                aria-expanded="false"
-                aria-controls="faq-a5"
-              >
-                <span>How do I pick a random city to visit in Europe?</span>
-                <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
-              </button>
-            </h3>
-            <div
-              class="faq__panel"
-              id="faq-a5"
-              role="region"
-              aria-labelledby="faq-q5"
               hidden
             >
               <p>Make a list of the cities you would be happy to visit, then press Randomize and go with the pick.</p>
@@ -382,11 +371,39 @@
               <button
                 type="button"
                 class="faq__trigger"
+                id="faq-q5"
+                aria-expanded="false"
+                aria-controls="faq-a5"
+              >
+                <span>What should I cook for dinner tonight?</span>
+                <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
+              </button>
+            </h3>
+            <div
+              class="faq__panel"
+              id="faq-a5"
+              role="region"
+              aria-labelledby="faq-q5"
+              hidden
+            >
+              <p>Make a list of meals you know how to cook, then press Randomize and cook the pick.</p>
+              <p>Here is an example list, “Dinner ideas”, to start from: Spaghetti carbonara, Chicken curry, Tacos, Stir-fry, Risotto, Chilli con carne, Shakshuka, Pad thai, Lasagne, Burritos, Homemade pizza and Fish pie.</p>
+              <p>
+                <a class="faq__link" href="#l=JY4xT8QwDEb_iuU5DKw3AuIYGNDdbVUGNzGN1TSp7PQkDvHfUdrR1vue3i_e8fTsMONpGPBNSmEFiUyGbsDrSlPi1gQC6VgLKaHD1yRh5gJhU_1BhzcK1dDhtYk-fe-vi1htrR5wzgKhlu4o3LlEs6Vt7q4vitASCTr8JKNpB142VWm786MuvFBkWOXx6IN3sQSrMHrfAyUyRLHUa8_KXMAoU0SHZ9IsAUbl_bxUsgZ3nrjRmNn2yMBH4XrkMy0cYeoaQ-_93z8">Load this example into Wandomize</a>
+              </p>
+              <p>It adds two lists: the meals and “Side dish”. Swap in the meals your household likes.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__question">
+              <button
+                type="button"
+                class="faq__trigger"
                 id="faq-q6"
                 aria-expanded="false"
                 aria-controls="faq-a6"
               >
-                <span>How do I pick from several lists at once?</span>
+                <span>What film should we watch tonight?</span>
                 <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
               </button>
             </h3>
@@ -397,8 +414,12 @@
               aria-labelledby="faq-q6"
               hidden
             >
-              <p>Add one list for each choice. Each time you press Randomize, Wandomize picks one item from every list.</p>
-              <p>For a trip, three lists such as “Best cities to visit in Europe”, “When to go” and “How long” could give you “Lisbon, May, four days”. The same works for a restaurant and a dish, or a film and a snack.</p>
+              <p>When nobody can agree, let Wandomize choose the kind of film, and the snack too.</p>
+              <p>Here is an example list, “Film genre”, to start from: Comedy, Thriller, Sci-fi, Horror, Romance, Animation, Documentary, Action, Drama, Fantasy, Musical and Crime.</p>
+              <p>
+                <a class="faq__link" href="#l=NY7BagJBEER_RercHnL1JoroISKa2zKHpu24TWampXc2IJJ_D4N4fVWvqCd-sfogZKyGATvLZXHTGgoasPGi1wcIX2NYzhogXMSW3wbC3iO8k7MXrqIgrKsVbuYVhK3LXLQ2jj6wljcOLgzCjmvjqUef82TCGYRNWFGkRAMuleWnXzj5XTy6eWQZfeq10cUzN30p073Dg-hCQrn07ZitIaX09w8">Load this example into Wandomize</a>
+              </p>
+              <p>It adds two lists: the genres and “Snack”. Put the films on your watch list in place of the genres to get a title.</p>
             </div>
           </div>
           <div class="faq__item">
@@ -410,7 +431,7 @@
                 aria-expanded="false"
                 aria-controls="faq-a7"
               >
-                <span>How do I share my lists with someone?</span>
+                <span>What can we do this weekend?</span>
                 <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
               </button>
             </h3>
@@ -419,6 +440,58 @@
               id="faq-a7"
               role="region"
               aria-labelledby="faq-q7"
+              hidden
+            >
+              <p>Make a list of things you enjoy doing, then press Randomize and plan around the pick.</p>
+              <p>Here is an example list, “Weekend activities”, to start from: Go for a hike, Visit a museum, Have a picnic, Try a new restaurant, Go to the cinema, Play board games, Go bowling, Visit a market, Ride bikes, Go swimming, Bake a cake and See live music.</p>
+              <p>
+                <a class="faq__link" href="#l=XY89T8UwDEX_iuU5C-sbWWBEPMQbqgxu6vdqpXFQ4rSqEP8dhYoPsV4d33v8jiue7hwueBoGvDBH1gkomKxiwhXdgA8ZrrkAwSyR0eGrVDEgSK1yS-jwkVYGgjcJKgEdvpQdCJQ3KFyNWiE1dL3HMtjMEEQ5ETp8WmiHMVOZ4Eapz3VqzNsievs7RSVy73iWiWGU-I3WTVI62HuK3SLQl-SZGRZZuVtKQO_dgJeZtT90Jmtloh1SLnoc_0R0NS6as_aw6T_qCH4Z7_3HJw">Load this example into Wandomize</a>
+              </p>
+              <p>It adds two lists: the activities and “When”. Remove what does not suit the weather and add your own ideas.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__question">
+              <button
+                type="button"
+                class="faq__trigger"
+                id="faq-q8"
+                aria-expanded="false"
+                aria-controls="faq-a8"
+              >
+                <span>How do I pick from several lists at once?</span>
+                <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
+              </button>
+            </h3>
+            <div
+              class="faq__panel"
+              id="faq-a8"
+              role="region"
+              aria-labelledby="faq-q8"
+              hidden
+            >
+              <p>Add one list for each choice. Each time you press Randomize, Wandomize picks one item from every list.</p>
+              <p>For a trip, three lists such as “Best cities to visit in Europe”, “When to go” and “How long” could give you “Lisbon, May, four days”. The same works for a restaurant and a dish, or a film and a snack.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__question">
+              <button
+                type="button"
+                class="faq__trigger"
+                id="faq-q9"
+                aria-expanded="false"
+                aria-controls="faq-a9"
+              >
+                <span>How do I share my lists with someone?</span>
+                <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
+              </button>
+            </h3>
+            <div
+              class="faq__panel"
+              id="faq-a9"
+              role="region"
+              aria-labelledby="faq-q9"
               hidden
             >
               <ol>
@@ -434,9 +507,9 @@
               <button
                 type="button"
                 class="faq__trigger"
-                id="faq-q8"
+                id="faq-q10"
                 aria-expanded="false"
-                aria-controls="faq-a8"
+                aria-controls="faq-a10"
               >
                 <span>Who can see my lists? Are they private?</span>
                 <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
@@ -444,9 +517,9 @@
             </h3>
             <div
               class="faq__panel"
-              id="faq-a8"
+              id="faq-a10"
               role="region"
-              aria-labelledby="faq-q8"
+              aria-labelledby="faq-q10"
               hidden
             >
               <p>Your lists stay in your own browser. Wandomize has no accounts and no database, so your lists are not stored on a server.</p>
@@ -459,9 +532,9 @@
               <button
                 type="button"
                 class="faq__trigger"
-                id="faq-q9"
+                id="faq-q11"
                 aria-expanded="false"
-                aria-controls="faq-a9"
+                aria-controls="faq-a11"
               >
                 <span>Is the pick really random?</span>
                 <svg class="icon faq__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg>
@@ -469,9 +542,9 @@
             </h3>
             <div
               class="faq__panel"
-              id="faq-a9"
+              id="faq-a11"
               role="region"
-              aria-labelledby="faq-q9"
+              aria-labelledby="faq-q11"
               hidden
             >
               <p>Yes. Every item in a list has the same chance of being picked, and the short animation does not affect the result.</p>

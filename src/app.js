@@ -178,6 +178,12 @@ store.subscribe((state, action) => {
       state.lists.forEach(reveal);
       announce(state);
       return;
+    case "addList":
+      // The new list is last, often below the screen: go to it and let the
+      // visitor name it straight away.
+      renderFull();
+      startNameEdit(listsEl.querySelector(".list-card:last-child [data-field=\"name\"]"));
+      return;
     default:
       renderFull();
   }
@@ -186,6 +192,19 @@ store.subscribe((state, action) => {
 renderFull();
 
 // --- top-level actions ------------------------------------------------------
+
+// Make a list name editable, focus it and select its text.
+function startNameEdit(span) {
+  if (!span) return;
+  span.contentEditable = "true";
+  span.classList.add("is-editing");
+  span.focus();
+  const range = document.createRange();
+  range.selectNodeContents(span);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
 
 addListBtn.addEventListener("click", () => {
   store.dispatch({ type: "addList" });
@@ -413,19 +432,9 @@ listsEl.addEventListener("click", (e) => {
   // Edit list name
   const editBtn = e.target.closest('[data-action="edit-name"]');
   if (editBtn) {
-    const span = editBtn
-      .closest(".list-card")
-      ?.querySelector('[data-field="name"]');
-    if (span) {
-      span.contentEditable = "true";
-      span.classList.add("is-editing");
-      span.focus();
-      const range = document.createRange();
-      range.selectNodeContents(span);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
+    startNameEdit(
+      editBtn.closest(".list-card")?.querySelector('[data-field="name"]')
+    );
     return;
   }
 

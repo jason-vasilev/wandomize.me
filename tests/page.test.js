@@ -61,8 +61,8 @@ describe("page", () => {
 });
 
 describe("FAQ", () => {
-  it("has between 7 and 10 questions", () => {
-    assert.ok(items.length >= 7 && items.length <= 10, String(items.length));
+  it("has between 7 and 12 questions", () => {
+    assert.ok(items.length >= 7 && items.length <= 12, String(items.length));
   });
 
   it("starts with only the first answer open", () => {
@@ -101,14 +101,24 @@ describe("FAQ", () => {
     });
   });
 
-  it("links to an example that decodes to the lists it names", async () => {
-    const hash = html.match(/class="faq__link" href="#l=([^"]+)"/)[1];
-    const lists = await decodeLists(hash);
+  it("links to examples that decode to the lists they name", async () => {
+    const hashes = [...html.matchAll(/class="faq__link" href="#l=([^"]+)"/g)].map((m) => m[1]);
+    const cities = await decodeLists(hashes[0]);
     assert.deepEqual(
-      lists.map((l) => l.name),
+      cities.map((l) => l.name),
       ["Best cities to visit in Europe", "When to go", "How long"]
     );
-    const answer = items.find((i) => i.answerHtml.includes(hash)).answer;
-    for (const city of lists[0].items) assert.ok(answer.includes(city), city);
+    const counts = { two: 2, three: 3 };
+    for (const hash of hashes) {
+      const lists = await decodeLists(hash);
+      const answer = items.find((i) => i.answerHtml.includes(hash)).answer;
+      const said = answer.match(/It adds (\w+) lists/)[1];
+      assert.equal(counts[said], lists.length, `"${said}" lists`);
+      for (const list of lists) {
+        assert.ok(list.items.length > 0, `${list.name} is empty`);
+        assert.ok(answer.includes(list.name), list.name);
+      }
+      for (const item of lists[0].items) assert.ok(answer.includes(item), item);
+    }
   });
 });

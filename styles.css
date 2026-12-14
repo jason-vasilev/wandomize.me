@@ -232,27 +232,30 @@ body {
 
 /* ── App shell ─────────────────────────────────────────────────────────────── */
 
+/* Scrolling to an element stops below the sticky action bar:
+   its button (2.5rem) plus its padding above and below (0.75rem each). */
+html {
+  --actions-height: 4rem;
+  scroll-padding-top: calc(var(--actions-height) + 0.5rem);
+}
+
 .app {
   max-width: 640px;
   margin: 0 auto;
   padding: 2rem 1rem 7rem;
 }
 
+/* The theme switch sits in the corner, so the logo centres on the page. */
 .app__header {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-
-.app__heading {
-  flex: 1;
-  min-width: 0;
+  position: relative;
+  margin-bottom: 1.5rem;
 }
 
 /* Theme switch: shows the theme you would switch to. */
 .theme-toggle {
-  margin: 0.125rem -0.5rem 0 0;
+  position: absolute;
+  top: 0.125rem;
+  right: -0.5rem;
 }
 
 .theme-toggle__moon,
@@ -276,10 +279,11 @@ body {
 .app__logo {
   display: block;
   width: 19rem;
-  max-width: 100%;
+  /* Leave room for the theme switch on both sides. */
+  max-width: calc(100% - 5rem);
   height: auto;
   /* The artwork has empty space around the letters. */
-  margin: -0.75rem 0 0 -0.875rem;
+  margin: -0.75rem auto 1rem;
 }
 
 .app__tagline {
@@ -594,15 +598,58 @@ body {
 
 /* ── Action buttons ─────────────────────────────────────────────────────────── */
 
+/* One row, kept at the top of the screen while the lists scroll. */
 .actions {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  /* Wraps only when large text leaves no other choice. */
+  flex-wrap: wrap;
+  margin: 0 -1rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
 }
 
 .actions .btn {
-  width: 100%;
+  flex: none;
+}
+
+/* The share button goes last, at the right end of the row. */
+.actions__share {
+  margin-left: auto;
+}
+
+/* On a phone the share button shows only its icon. The breakpoint is in em,
+   so it moves with the reader's text size. */
+@media (max-width: 32em) {
+  .actions .btn {
+    padding: 0 1rem;
+  }
+
+  .actions .actions__share {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  /* The same rules as .visually-hidden: the label stays the button's name. */
+  .actions__share .btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 22.5em) {
+  .actions .btn {
+    padding: 0 0.75rem;
+  }
 }
 
 /* ── FAQ accordion ──────────────────────────────────────────────────────────── */
