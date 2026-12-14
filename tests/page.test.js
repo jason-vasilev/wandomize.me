@@ -20,11 +20,15 @@ const text = (fragment) =>
 // Structured data numbers the steps ("1. …"); the page uses an <ol>.
 const loose = (s) => s.replace(/\b\d+\. /g, "").replace(/\s+/g, " ").trim();
 
-const items = [...html.matchAll(/<div class="faq__item">([\s\S]*?)\n          <\/div>/g)].map(
-  ([, body]) => {
-    const trigger = body.match(/<button([\s\S]*?)>([\s\S]*?)<\/button>/);
-    const panel = body.match(/<div\s+class="faq__panel"([\s\S]*?)>\n([\s\S]*)<\/div>/);
-    const attr = (src, name) => src.match(new RegExp(`${name}="([^"]*)"`))?.[1];
+// Each item is a question button and its answer panel. Panels hold no <div>,
+// so an answer runs from the panel's opening tag to the next </div>.
+const items = html
+  .split('<div class="faq__item">')
+  .slice(1)
+  .map((body) => {
+    const trigger = body.match(/<button([^>]*)>([\s\S]*?)<\/button>/);
+    const panel = body.match(/<div\s+class="faq__panel"([^>]*)>([\s\S]*?)<\/div>/);
+    const attr = (src, name) => src.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
     return {
       question: text(trigger[2]),
       answer: text(panel[2]),
@@ -37,8 +41,7 @@ const items = [...html.matchAll(/<div class="faq__item">([\s\S]*?)\n          <\
       labelledby: attr(panel[1], "aria-labelledby"),
       hidden: /\shidden\b/.test(panel[1]),
     };
-  }
-);
+  });
 
 const ld = JSON.parse(
   html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]

@@ -30,6 +30,19 @@ Then open <http://localhost:8000>.
 | `logo.svg`, `favicon.svg`, `og.png` | Logo, icon and social preview image |
 | `CNAME`, `.nojekyll` | GitHub Pages settings |
 
+## Minified files
+
+`index.html` and `styles.css` are minified and have no comments. `.prettierignore`, `.editorconfig` and `.vscode/settings.json` stop editors from reformatting them on save.
+
+To change one, format a copy, edit it, and minify it again:
+
+```sh
+npx html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true --collapse-boolean-attributes --remove-script-type-attributes --use-short-doctype -o index.html index.html
+npx lightningcss-cli --minify styles.css -o styles.css
+```
+
+Run the tests afterwards: they check the FAQ in `index.html`.
+
 ## Tests
 
 Tests use the Node.js built-in test runner. There are no dependencies to install.
