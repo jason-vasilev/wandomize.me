@@ -20,11 +20,15 @@ const text = (fragment) =>
 // Structured data numbers the steps ("1. …"); the page uses an <ol>.
 const loose = (s) => s.replace(/\b\d+\. /g, "").replace(/\s+/g, " ").trim();
 
-const items = [...html.matchAll(/<div class="faq__item">([\s\S]*?)\n          <\/div>/g)].map(
-  ([, body]) => {
-    const trigger = body.match(/<button([\s\S]*?)>([\s\S]*?)<\/button>/);
-    const panel = body.match(/<div\s+class="faq__panel"([\s\S]*?)>\n([\s\S]*)<\/div>/);
-    const attr = (src, name) => src.match(new RegExp(`${name}="([^"]*)"`))?.[1];
+// Each item is a question button and its answer panel. Panels hold no <div>,
+// so an answer runs from the panel's opening tag to the next </div>.
+const items = html
+  .split('<div class="faq__item">')
+  .slice(1)
+  .map((body) => {
+    const trigger = body.match(/<button([^>]*)>([\s\S]*?)<\/button>/);
+    const panel = body.match(/<div\s+class="faq__panel"([^>]*)>([\s\S]*?)<\/div>/);
+    const attr = (src, name) => src.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
     return {
       question: text(trigger[2]),
       answer: text(panel[2]),
@@ -37,8 +41,7 @@ const items = [...html.matchAll(/<div class="faq__item">([\s\S]*?)\n          <\
       labelledby: attr(panel[1], "aria-labelledby"),
       hidden: /\shidden\b/.test(panel[1]),
     };
-  }
-);
+  });
 
 const ld = JSON.parse(
   html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
@@ -61,8 +64,8 @@ describe("page", () => {
 });
 
 describe("FAQ", () => {
-  it("has between 7 and 10 questions", () => {
-    assert.ok(items.length >= 7 && items.length <= 10, String(items.length));
+  it("has between 7 and 12 questions", () => {
+    assert.ok(items.length >= 7 && items.length <= 12, String(items.length));
   });
 
   it("starts with only the first answer open", () => {
@@ -101,14 +104,24 @@ describe("FAQ", () => {
     });
   });
 
-  it("links to an example that decodes to the lists it names", async () => {
-    const hash = html.match(/class="faq__link" href="#l=([^"]+)"/)[1];
-    const lists = await decodeLists(hash);
+  it("links to examples that decode to the lists they name", async () => {
+    const hashes = [...html.matchAll(/class="faq__link" href="#l=([^"]+)"/g)].map((m) => m[1]);
+    const cities = await decodeLists(hashes[0]);
     assert.deepEqual(
-      lists.map((l) => l.name),
+      cities.map((l) => l.name),
       ["Best cities to visit in Europe", "When to go", "How long"]
     );
-    const answer = items.find((i) => i.answerHtml.includes(hash)).answer;
-    for (const city of lists[0].items) assert.ok(answer.includes(city), city);
+    const counts = { two: 2, three: 3 };
+    for (const hash of hashes) {
+      const lists = await decodeLists(hash);
+      const answer = items.find((i) => i.answerHtml.includes(hash)).answer;
+      const said = answer.match(/It adds (\w+) lists/)[1];
+      assert.equal(counts[said], lists.length, `"${said}" lists`);
+      for (const list of lists) {
+        assert.ok(list.items.length > 0, `${list.name} is empty`);
+        assert.ok(answer.includes(list.name), list.name);
+      }
+      for (const item of lists[0].items) assert.ok(answer.includes(item), item);
+    }
   });
 });

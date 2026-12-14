@@ -1,0 +1,13 @@
+{
+  "[html]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "files.insertFinalNewline": false
+  },
+  "[css]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "files.insertFinalNewline": false
+  },
+  "prettier.ignorePath": ".prettierignore"
+}
